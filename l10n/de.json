@@ -11,7 +11,7 @@
     "The initial indexing is still running." : "Die anfängliche Indizierung läuft noch.",
     "The Context Chat Backend app is installed and responsive." : "Die Kontext-Chat-Backend-App ist installiert und reagiert.",
     "The Context Chat Backend app is not installed or not responsing." : "Die Kontext-Chat-Backend-App ist nicht installiert oder reagiert nicht.",
-    "Less files were indexed than expected. Only {percent}% files out of {eligibleCount} are in the VectorDB." : "Es wurden weniger Dateien indiziert als erwartet. In der VectorDB befinden sich nur {percent} % Dateien von {eligibleCount}.",
+    "Less files were indexed than expected. Only {percent}% files out of {eligibleCount} are in the VectorDB." : "Es wurden weniger Dateien indiziert als erwartet. In der VectorDB befinden sich nur {percent} % Dateien von {eligibleCount}.",
     "Content provider" : "Inhaltsanbieter",
     "Queued documents including updates" : "Dokumente in der Warteschlange einschließlich Aktualisierungen",
     "Locked documents in queue" : "Gesperrte Dokumente in der Warteschlange",
