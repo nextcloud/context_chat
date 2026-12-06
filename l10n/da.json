@@ -11,7 +11,7 @@
     "The initial indexing is still running." : "Den første indeksering kører stadig.",
     "The Context Chat Backend app is installed and responsive." : "Appen Context Chat Backend er installeret og svarer.",
     "The Context Chat Backend app is not installed or not responsing." : "Appen Context Chat Backend er ikke installeret eller svarer ikke.",
-    "Less files were indexed than expected. Only {percent}% files out of {eligibleCount} are in the VectorDB." : "Der er indekseret færre filer end forventet. Kun {percent} % af {eligibleCount} filer er i vektordatabasen.",
+    "Less files were indexed than expected. Only {percent}% files out of {eligibleCount} are in the VectorDB." : "Der er indekseret færre filer end forventet. Kun {percent}% af {eligibleCount} filer er i vektordatabasen.",
     "Content provider" : "Indholdsudbyder",
     "Queued documents including updates" : "Dokumenter i kø, inkl. opdateringer",
     "Locked documents in queue" : "Låste dokumenter i kø",
