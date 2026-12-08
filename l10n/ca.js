@@ -1,8 +1,32 @@
 OC.L10N.register(
     "context_chat",
     {
+    "Deleted file" : "Fitxer suprimit",
+    "Nextcloud Assistant Context Chat" : "Xat de context de l'Assistent del Nextcloud",
+    "Chat with your documents" : "Xategeu amb els vostres documents",
+    "Ask questions to Nextcloud Assistant about the content of your documents.\n\n\nSee [the Admin docs](https://docs.nextcloud.com/server/latest/admin_manual/ai/app_context_chat.html) for installation steps and requirements.\n\nSetup background job workers as described here: https://docs.nextcloud.com/server/latest/admin_manual/ai/overview.html#improve-ai-task-pickup-speed\n\nNote:\nRefer to the [Context Chat Backend's readme](https://github.com/nextcloud/context_chat_backend/?tab=readme-ov-file) and the [AppAPI's documentation](https://cloud-py-api.github.io/app_api/) for help with setup of AppAPI's deploy daemon." : "Feu preguntes a l'Assistent del Nextcloud sobre el contingut dels vostres documents.\n\n\nConsulteu [la documentació d'administració](https://docs.nextcloud.com/server/latest/admin_manual/ai/app_context_chat.html) per als passos d'instal·lació i els requisits.\n\nConfigureu els treballadors de tasques en segon pla tal com es descriu aquí: https://docs.nextcloud.com/server/latest/admin_manual/ai/overview.html#improve-ai-task-pickup-speed\n\nNota:\nConsulteu el [readme del Context Chat Backend](https://github.com/nextcloud/context_chat_backend/?tab=readme-ov-file) i la [documentació de l'AppAPI](https://cloud-py-api.github.io/app_api/) per obtenir ajuda amb la configuració del dimoni de desplegament de l'AppAPI.",
     "never" : "mai",
     "{time} ago" : "fa {time}",
-    "Context Chat" : "Xat de context"
+    "Context Chat" : "Xat de context",
+    "Indexing Status" : "Estat de la indexació",
+    "The initial indexing run finished {date}." : "La indexació inicial va acabar {date}.",
+    "The initial indexing is still running." : "La indexació inicial encara s'està executant.",
+    "The Context Chat Backend app is installed and responsive." : "L'aplicació Context Chat Backend està instal·lada i respon.",
+    "The Context Chat Backend app is not installed or not responsing." : "L'aplicació Context Chat Backend no està instal·lada o no respon.",
+    "Less files were indexed than expected. Only {percent}% files out of {eligibleCount} are in the VectorDB." : "S'han indexat menys fitxers dels esperats. Només el {percent}% dels {eligibleCount} fitxers són a la base de dades vectorial.",
+    "Content provider" : "Proveïdor de contingut",
+    "Queued documents including updates" : "Documents a la cua, incloses les actualitzacions",
+    "Locked documents in queue" : "Documents blocats a la cua",
+    "Documents in vector database" : "Documents a la base de dades vectorial",
+    "CC Backend unavailable" : "Context Chat Backend no disponible",
+    "Eligible files for indexing: {count}" : "Fitxers aptes per a la indexació: {count}",
+    "Queued content update actions: {count}" : "Accions d'actualització de contingut a la cua: {count}",
+    "Locked queue content update actions: {count}" : "Accions d'actualització de contingut blocades a la cua: {count}",
+    "Queued file system events: {count}" : "Esdeveniments del sistema de fitxers a la cua: {count}",
+    "Download Logs" : "Baixa els registres",
+    "Download the PHP App logs" : "Baixa els registres de l'aplicació PHP",
+    "Download the Ex-App Backend logs" : "Baixa els registres del rerefons de l'ExApp",
+    "Official documentation" : "Documentació oficial",
+    "_({count} new file)_::_({count} new files)_" : ["({count} fitxer nou)","({count} fitxers nous)"]
 },
 "nplurals=2; plural=(n != 1);");
