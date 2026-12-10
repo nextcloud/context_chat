@@ -11,7 +11,9 @@ use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\AppFramework\Services\IAppConfig;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IRequest;
+use OCP\Log\Audit\CriticalActionPerformedEvent;
 use OCP\PreConditionNotMetException;
 
 class ConfigController extends Controller {
@@ -21,6 +23,7 @@ class ConfigController extends Controller {
 		IRequest $request,
 		private IAppConfig $appConfig,
 		private ?string $userId,
+		private IEventDispatcher $eventDispatcher,
 	) {
 		parent::__construct($appName, $request);
 	}
@@ -50,9 +53,43 @@ class ConfigController extends Controller {
 	 * @return DataResponse
 	 */
 	public function setAdminConfig(array $values): DataResponse {
+		$changes = [];
 		foreach ($values as $key => $value) {
-			$this->appConfig->setAppValueString($key, $value, lazy: true);
+			$oldValue = $this->appConfig->hasAppKey($key, true)
+				? $this->appConfig->getAppValueString($key, lazy: true)
+				: null;
+			if ($this->appConfig->setAppValueString($key, $value, lazy: true)) {
+				$changes[] = [$key, $oldValue, $value];
+			}
+		}
+		foreach ($changes as [$key, $oldValue, $newValue]) {
+			$this->audit(
+				'The Context Chat admin setting "%s" was changed from "%s" to "%s" by "%s"',
+				[
+					'setting' => $key,
+					'oldValue' => $oldValue,
+					'newValue' => $newValue,
+					'user' => $this->userId,
+				],
+				'context_chat.admin_setting.updated',
+			);
 		}
 		return new DataResponse(1);
+	}
+
+	/**
+	 * Log a critical action to the admin audit log
+	 *
+	 * The `$operation` parameter of `CriticalActionPerformedEvent` only exists since Nextcloud 36,
+	 * on older versions the extra constructor argument is ignored by PHP.
+	 */
+	private function audit(string $message, array $params, string $operation): void {
+		/** @psalm-suppress TooManyArguments */
+		$this->eventDispatcher->dispatchTyped(new CriticalActionPerformedEvent(
+			$message,
+			$params,
+			false,
+			$operation,
+		));
 	}
 }
