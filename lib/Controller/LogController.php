@@ -7,6 +7,7 @@
 
 namespace OCA\ContextChat\Controller;
 
+use OCA\ContextChat\AuditLog\Operation;
 use OCA\ContextChat\Logger;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
@@ -14,6 +15,7 @@ use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
 use OCP\AppFramework\Http\Response;
 use OCP\AppFramework\Http\TextPlainResponse;
 use OCP\AppFramework\Http\ZipResponse;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IRequest;
 
 class LogController extends Controller {
@@ -21,6 +23,7 @@ class LogController extends Controller {
 		string $appName,
 		IRequest $request,
 		private Logger $logger,
+		private IEventDispatcher $eventDispatcher,
 	) {
 		parent::__construct($appName, $request);
 	}
@@ -44,6 +47,7 @@ class LogController extends Controller {
 		if ($counter == 1) {
 			return new TextPlainResponse('No log file found', Http::STATUS_NOT_FOUND);
 		}
+		$this->eventDispatcher->dispatchTyped(Operation::LogsDownloaded->event('Context Chat log files were downloaded'));
 		return $response;
 	}
 }
