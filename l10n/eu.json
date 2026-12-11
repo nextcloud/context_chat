@@ -1,5 +1,6 @@
 { "translations": {
     "never" : "inoiz ez",
-    "{time} ago" : "Duela {time}"
+    "{time} ago" : "Duela {time}",
+    "Context Chat" : "Context Chat"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }
