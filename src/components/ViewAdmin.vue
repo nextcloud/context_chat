@@ -19,7 +19,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 			{{ t('context_chat', 'The Context Chat Backend app is installed and responsive.') }}
 		</NcNoteCard>
 		<NcNoteCard v-else type="warning">
-			{{ t('context_chat', 'The Context Chat Backend app is not installed or not responsing.') }}
+			{{ t('context_chat', 'The Context Chat Backend app is not installed or not responding.') }}
 		</NcNoteCard>
 		<NcNoteCard
 			v-if="stats.initial_indexing_complete && stats.eligible_files_count > stats.vectordb_document_counts['files__default'] * 1.2"
