@@ -28,17 +28,17 @@ class OperationTest extends TestCase {
 	}
 
 	public function testEventCarriesMessageParametersAndOperation(): void {
-		$event = Operation::AdminConfigUpdated->event('Context Chat admin settings were changed: %s', ['keys' => 'a, b']);
+		$event = Operation::LogsDownloaded->event('Context Chat log files were downloaded: %s', ['files' => 'a, b']);
 
-		$this->assertSame('Context Chat admin settings were changed: %s', $event->getLogMessage());
-		$this->assertSame(['keys' => 'a, b'], $event->getParameters());
+		$this->assertSame('Context Chat log files were downloaded: %s', $event->getLogMessage());
+		$this->assertSame(['files' => 'a, b'], $event->getParameters());
 		$this->assertFalse($event->getObfuscateParameters());
-		self::assertOperation(Operation::AdminConfigUpdated, $event);
+		self::assertOperation(Operation::LogsDownloaded, $event);
 	}
 
 	public function testNullParameterBecomesEmptyString(): void {
-		$event = Operation::AdminConfigUpdated->event('%s', ['keys' => null]);
+		$event = Operation::LogsDownloaded->event('%s', ['files' => null]);
 
-		$this->assertSame(['keys' => ''], $event->getParameters());
+		$this->assertSame(['files' => ''], $event->getParameters());
 	}
 }

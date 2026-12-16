@@ -7,12 +7,10 @@
 
 namespace OCA\ContextChat\Controller;
 
-use OCA\ContextChat\AuditLog\Operation;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\AppFramework\Services\IAppConfig;
-use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IRequest;
 use OCP\PreConditionNotMetException;
 
@@ -23,7 +21,6 @@ class ConfigController extends Controller {
 		IRequest $request,
 		private IAppConfig $appConfig,
 		private ?string $userId,
-		private IEventDispatcher $eventDispatcher,
 	) {
 		parent::__construct($appName, $request);
 	}
@@ -56,10 +53,6 @@ class ConfigController extends Controller {
 		foreach ($values as $key => $value) {
 			$this->appConfig->setAppValueString($key, $value, lazy: true);
 		}
-		$this->eventDispatcher->dispatchTyped(Operation::AdminConfigUpdated->event(
-			'Context Chat admin settings were changed: %s',
-			['keys' => implode(', ', array_keys($values))],
-		));
 		return new DataResponse(1);
 	}
 }

@@ -28,5 +28,4 @@ With the Auditing / Logging app (`admin_audit`) enabled, these actions are writt
 
 | Operation | Logged when |
 | --- | --- |
-| `context_chat.admin_config.updated` | An admin changes Context Chat settings (setting names are logged, not their values) |
 | `context_chat.logs.downloaded` | An admin downloads the Context Chat log files |

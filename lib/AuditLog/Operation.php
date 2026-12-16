@@ -15,7 +15,6 @@ use OCP\Log\Audit\CriticalActionPerformedEvent;
  * Operations written to the admin audit log.
  */
 enum Operation: string {
-	case AdminConfigUpdated = 'context_chat.admin_config.updated';
 	case LogsDownloaded = 'context_chat.logs.downloaded';
 
 	/**
