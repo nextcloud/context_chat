@@ -11,7 +11,6 @@ OC.L10N.register(
     "The initial indexing run finished {date}." : "اجرای نمایه‌سازی اولیه در {date} به پایان رسید",
     "The initial indexing is still running." : "نمایه‌سازی اولیه هنوز در حال اجراست",
     "The Context Chat Backend app is installed and responsive." : "برنامه پس‌زمینه چت زمینه نصب و پاسخگو است",
-    "The Context Chat Backend app is not installed or not responsing." : "برنامه پس‌زمینه چت زمینه نصب نیست یا پاسخگو نیست",
     "Less files were indexed than expected. Only {percent}% files out of {eligibleCount} are in the VectorDB." : "فایل‌های کمتری از حد انتظار نمایه‌سازی شدند. فقط {percent}% از {eligibleCount} فایل در VectorDB وجود دارد",
     "Content provider" : "ارائه‌دهنده محتوا",
     "Queued documents including updates" : "اسناد در صف شامل به‌روزرسانی‌ها",

@@ -9,7 +9,6 @@
     "The initial indexing run finished {date}." : "Utekelezaji wa awali wa kuorodhesha ulikamilika {date}.",
     "The initial indexing is still running." : "Uwekaji faharasa wa awali bado unaendelea.",
     "The Context Chat Backend app is installed and responsive." : "Programu ya Backend Chat ya Muktadha imesakinishwa na inaitikia.",
-    "The Context Chat Backend app is not installed or not responsing." : "Programu ya Backend Chat ya Muktadha haijasakinishwa au haifanyi kazi.",
     "Less files were indexed than expected. Only {percent}% files out of {eligibleCount} are in the VectorDB." : "Faili chache ziliorodheshwa kuliko ilivyotarajiwa. Ni faili {percent}% pekee kati ya {eligibleCount} ziko kwenye VectorDB.",
     "Content provider" : "Mtoa maudhui",
     "Queued documents including updates" : "Hati zilizowekwa kwenye foleni ikiwa ni pamoja na masasisho",

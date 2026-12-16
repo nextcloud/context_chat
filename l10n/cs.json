@@ -9,7 +9,6 @@
     "The initial indexing run finished {date}." : "Počáteční vytváření rejstříku dokončeno {date}.",
     "The initial indexing is still running." : "Počáteční vytváření rejstříku ještě pořád probíhá.",
     "The Context Chat Backend app is installed and responsive." : "Aplikace podpůrná vrstva kontextového chatu je nainstalovaná a reaguje.",
-    "The Context Chat Backend app is not installed or not responsing." : "Aplikace podpůrná vrstva kontextového chatu není nainstalovaná nebo nereaguje.",
     "Less files were indexed than expected. Only {percent}% files out of {eligibleCount} are in the VectorDB." : "Do rejstříku zpracováno méně souborů, než očekáváno. Pouze {percent}% souborů z {eligibleCount} se nachází ve VectorDB.",
     "Content provider" : "Poskytovatel obsahu",
     "Queued documents including updates" : "Dokumenty, zařazené do fronty (včetně aktualizací)",

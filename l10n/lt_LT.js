@@ -11,7 +11,6 @@ OC.L10N.register(
     "The initial indexing run finished {date}." : "Pradinis indeksavimo vykdymas baigtas {date}.",
     "The initial indexing is still running." : "Metaduomenų sąrašo apimtis",
     "The Context Chat Backend app is installed and responsive." : "„Kontekstinis Pokalbis“ posistemės programėlė įdiegta ir reaguoja į poreikius.",
-    "The Context Chat Backend app is not installed or not responsing." : "„Kontekstinis Pokalbis“ posistemės programėlė neįdiegta arba nereaguoja.",
     "Less files were indexed than expected. Only {percent}% files out of {eligibleCount} are in the VectorDB." : "Indeksuota mažiau failų nei tikėtasi. Tik {percent}% failų iš {eligibleCount} yra „VectorDB“.",
     "Content provider" : "Turinio teikėjas",
     "Queued documents including updates" : "Eilėje esantys dokumentai, įskaitant atnaujinimus",

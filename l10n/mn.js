@@ -11,7 +11,6 @@ OC.L10N.register(
     "The initial indexing run finished {date}." : "Анхны индексжүүлэлт {date}-д дууссан.",
     "The initial indexing is still running." : "Анхны индексжүүлэлт үргэлжилж байна.",
     "The Context Chat Backend app is installed and responsive." : "Context Chat Backend апп суулгагдсан бөгөөд хариу үйлдэл үзүүлж байна.",
-    "The Context Chat Backend app is not installed or not responsing." : "Context Chat Backend апп суулгаагүй эсвэл хариу үйлдэл үзүүлэхгүй байна.",
     "Less files were indexed than expected. Only {percent}% files out of {eligibleCount} are in the VectorDB." : "Хүлээгдсэнээс бага файл индекслэгдсэн. {eligibleCount} файлаас зөвхөн {percent}% нь VectorDB-д байна.",
     "Content provider" : "Контент нийлүүлэгч",
     "Queued documents including updates" : "Шинэчлэлтүүдийг оруулсан дарааллын баримт бичгүүд",
