@@ -12,7 +12,6 @@ OC.L10N.register(
     "The initial indexing run finished {date}." : "初始化索引執行結束於 {date}。",
     "The initial indexing is still running." : "初始化索引仍在執行。",
     "The Context Chat Backend app is installed and responsive." : "情境聊天後端應用程式已安裝並可正常運作。",
-    "The Context Chat Backend app is not installed or not responsing." : "情境聊天後端應用程式未安裝或無回應。",
     "Less files were indexed than expected. Only {percent}% files out of {eligibleCount} are in the VectorDB." : "索引的檔案數量低於預期。僅有 {percent}% 的檔案（總數為 {eligibleCount}）在向量資料庫中。 ",
     "Content provider" : "內容提供者",
     "Queued documents including updates" : "已排隊的文件（包括更新）",

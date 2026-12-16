@@ -12,7 +12,6 @@ OC.L10N.register(
     "The initial indexing run finished {date}." : "Den första indexeringen slutfördes {date}.",
     "The initial indexing is still running." : "Den första indexeringen pågår fortfarande.",
     "The Context Chat Backend app is installed and responsive." : "Appen Kontextchattsserver är installerad och svarar.",
-    "The Context Chat Backend app is not installed or not responsing." : "Appen Kontextchattsserver är inte installerad eller svarar inte.",
     "Less files were indexed than expected. Only {percent}% files out of {eligibleCount} are in the VectorDB." : "Färre filer indexerades än förväntat. Endast {percent} % av {eligibleCount} filer finns i VectorDB.",
     "Content provider" : "Innehållsleverantör",
     "Queued documents including updates" : "Köade dokument inklusive uppdateringar",

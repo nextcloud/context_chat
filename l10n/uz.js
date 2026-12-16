@@ -11,7 +11,6 @@ OC.L10N.register(
     "The initial indexing run finished {date}." : "Dastlabki indekslash jarayoni {date} da yakunlandi.",
     "The initial indexing is still running." : "Dastlabki indekslash hali ham ishlamoqda.",
     "The Context Chat Backend app is installed and responsive." : "Context Chat Backend ilovasi o'rnatilgan va moslashuvchan.",
-    "The Context Chat Backend app is not installed or not responsing." : "Context Chat Backend ilovasi o'rnatilmagan yoki javob bermayapti.",
     "Less files were indexed than expected. Only {percent}% files out of {eligibleCount} are in the VectorDB." : "Kutilganidan kamroq fayllar indekslandi. VectorDB da {eligibleCount} fayldan faqat {percent}% fayllar mavjud.",
     "Content provider" : "Kontent provayderi",
     "Queued documents including updates" : "Yangilanishlarni o'z ichiga olgan navbatdagi hujjatlar",

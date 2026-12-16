@@ -9,7 +9,6 @@
     "The initial indexing run finished {date}." : "دەسلەپكى كۆرسەتكۈچ ئىجرا قىلىش ۋاقتى {date}.",
     "The initial indexing is still running." : "دەسلەپكى كۆرسەتكۈچ يەنىلا ئىجرا بولۇۋاتىدۇ.",
     "The Context Chat Backend app is installed and responsive." : "Context Chat Backend دېتالى قاچىلانغان ۋە ئىنكاسچان.",
-    "The Context Chat Backend app is not installed or not responsing." : "Context Chat Backend دېتالى قاچىلانمىغان ياكى ئىنكاس قايتۇرمىغان.",
     "Less files were indexed than expected. Only {percent}% files out of {eligibleCount} are in the VectorDB." : "مۆلچەردىكىدىن ئاز ھۆججەتلەر مۇندەرىجە قىلىندى. VectorDB دا پەقەت {eligibleCount} ھۆججەتتىن %{percent} سى بار.",
     "Content provider" : "مەزمۇن تەمىنلىگۈچى",
     "Queued documents including updates" : "يېڭىلاشنى ئۆز ئىچىگە ئالغان ئۆچرەت ھۆججەتلەر",

@@ -11,7 +11,6 @@ OC.L10N.register(
     "The initial indexing run finished {date}." : "初期インデックス作成処理は{date}に完了しました。",
     "The initial indexing is still running." : "初期インデックス作成はまだ実行中です。",
     "The Context Chat Backend app is installed and responsive." : "Context Chat Backend アプリがインストールされ、応答します。",
-    "The Context Chat Backend app is not installed or not responsing." : "コンテキストチャットバックエンドアプリがインストールされていないか、応答していません。",
     "Less files were indexed than expected. Only {percent}% files out of {eligibleCount} are in the VectorDB." : "ファイルがインデックス化されたファイルは想定よりも少ないです。VectorDBに登録されているのは全対象ファイル{eligibleCount}のうちの{percent}のみです。",
     "Content provider" : "コンテンツプロバイダー",
     "Queued documents including updates" : "更新も含んだインデックス待ちのドキュメント",

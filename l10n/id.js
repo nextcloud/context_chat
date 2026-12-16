@@ -11,7 +11,6 @@ OC.L10N.register(
     "The initial indexing run finished {date}." : "Proses pengindeksan awal selesai pada {date}.",
     "The initial indexing is still running." : "Proses pengindeksan awal masih berjalan.",
     "The Context Chat Backend app is installed and responsive." : "Aplikasi Backend Chat Konteks terinstal dan responsif.",
-    "The Context Chat Backend app is not installed or not responsing." : "Aplikasi Backend Chat Konteks tidak terinstal atau tidak merespons.",
     "Less files were indexed than expected. Only {percent}% files out of {eligibleCount} are in the VectorDB." : "Lebih sedikit file yang diindeks daripada yang diharapkan. Hanya {percent}% file dari {eligibleCount} yang ada di VectorDB.",
     "Content provider" : "Penyedia konten",
     "Queued documents including updates" : "Dokumen dalam antrean termasuk pembaruan",

@@ -12,7 +12,6 @@ OC.L10N.register(
     "The initial indexing run finished {date}." : "İlk dizine ekleme işlemi {date} tarihinde tamamlandı.",
     "The initial indexing is still running." : "İlk dizine ekleme işlemi sürüyor.",
     "The Context Chat Backend app is installed and responsive." : "Context Chat arka uç uygulaması kurulmuş ve yanıt veriyor.",
-    "The Context Chat Backend app is not installed or not responsing." : "Context Chat arka uç uygulaması kurulmamış ya da yanıt vermiyor.",
     "Less files were indexed than expected. Only {percent}% files out of {eligibleCount} are in the VectorDB." : "Beklenenden daha az dosya dizine eklendi. Vector veri tabanı içinde yalnızca %{percent} / {eligibleCount} dosya var.",
     "Content provider" : "İçerik hizmeti sağlayıcı",
     "Queued documents including updates" : "Güncellemeler ile sıraya alınmış belgeler",

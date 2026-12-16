@@ -12,7 +12,6 @@ OC.L10N.register(
     "The initial indexing run finished {date}." : "La indexació inicial va acabar {date}.",
     "The initial indexing is still running." : "La indexació inicial encara s'està executant.",
     "The Context Chat Backend app is installed and responsive." : "L'aplicació Context Chat Backend està instal·lada i respon.",
-    "The Context Chat Backend app is not installed or not responsing." : "L'aplicació Context Chat Backend no està instal·lada o no respon.",
     "Less files were indexed than expected. Only {percent}% files out of {eligibleCount} are in the VectorDB." : "S'han indexat menys fitxers dels esperats. Només el {percent}% dels {eligibleCount} fitxers són a la base de dades vectorial.",
     "Content provider" : "Proveïdor de contingut",
     "Queued documents including updates" : "Documents a la cua, incloses les actualitzacions",

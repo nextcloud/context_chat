@@ -9,7 +9,6 @@
     "The initial indexing run finished {date}." : "Η αρχική εκτέλεση ευρετηρίασης ολοκληρώθηκε στις {date}.",
     "The initial indexing is still running." : "Η αρχική ευρετηρίαση εκτελείται ακόμη.",
     "The Context Chat Backend app is installed and responsive." : "Η εφαρμογή Context Chat Backend είναι εγκατεστημένη και ανταποκρίνεται.",
-    "The Context Chat Backend app is not installed or not responsing." : "Η εφαρμογή Context Chat Backend δεν είναι εγκατεστημένη ή δεν ανταποκρίνεται.",
     "Less files were indexed than expected. Only {percent}% files out of {eligibleCount} are in the VectorDB." : "Ευρετηριάστηκαν λιγότερα αρχεία από το αναμενόμενο. Μόνο το {percent}% των αρχείων από τα {eligibleCount} βρίσκονται στη βάση VectorDB.",
     "Content provider" : "Πάροχος περιεχομένου",
     "Queued documents including updates" : "Έγγραφα στην ουρά αναμονής, συμπεριλαμβανομένων των ενημερώσεων",
