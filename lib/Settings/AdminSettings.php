@@ -10,9 +10,9 @@ namespace OCA\ContextChat\Settings;
 use OCA\ContextChat\Service\StatisticsService;
 use OCP\AppFramework\Http\TemplateResponse;
 use OCP\AppFramework\Services\IInitialState;
-use OCP\Settings\ISettings;
+use OCP\Settings\IDelegatedSettings;
 
-class AdminSettings implements ISettings {
+class AdminSettings implements IDelegatedSettings {
 	public function __construct(
 		private IInitialState $initialState,
 		private StatisticsService $statisticsService,
@@ -40,5 +40,13 @@ class AdminSettings implements ISettings {
 	 */
 	public function getPriority(): int {
 		return 50;
+	}
+
+	public function getName(): ?string {
+		return null;
+	}
+
+	public function getAuthorizedAppConfig(): array {
+		return [];
 	}
 }

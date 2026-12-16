@@ -66,6 +66,45 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 		<p>{{ t('context_chat', 'Queued content update actions: {count}', {count: stats.queued_actions_count}) }}</p>
 		<p>{{ t('context_chat', 'Locked queue content update actions: {count}', {count: stats.queued_actions_locked_count}) }}</p>
 		<p>{{ t('context_chat', 'Queued file system events: {count}', {count: stats.queued_fs_events_count}) }}</p>
+		<h3>{{ t('context_chat', 'Indexing errors') }}</h3>
+		<p v-if="indexErrors === null">
+			{{ t('context_chat', 'Loading indexing errors…') }}
+		</p>
+		<p v-else-if="indexErrors.length === 0">
+			{{ t('context_chat', 'No indexing errors recorded.') }}
+		</p>
+		<table v-else>
+			<thead>
+				<tr>
+					<th>{{ t('context_chat', 'File') }}</th>
+					<th>{{ t('context_chat', 'Error') }}</th>
+					<th>{{ t('context_chat', 'Date') }}</th>
+					<th>{{ t('context_chat', 'Actions') }}</th>
+				</tr>
+			</thead>
+			<tr v-for="indexError in indexErrors" :key="indexError.id">
+				<td>{{ indexError.title || t('context_chat', 'File {fileId}', { fileId: indexError.fileId }) }}</td>
+				<td>{{ indexError.error }}</td>
+				<td>{{ showDate(indexError.createdAt) }}</td>
+				<td>
+					<div class="horizontal-flex">
+						<NcButton :disabled="indexError.busy" @click="retryIndexError(indexError)">
+							{{ t('context_chat', 'Retry') }}
+						</NcButton>
+						<NcButton :disabled="indexError.busy" @click="dismissIndexError(indexError)">
+							{{ t('context_chat', 'Dismiss') }}
+						</NcButton>
+					</div>
+				</td>
+			</tr>
+		</table>
+		<p v-if="indexErrors !== null && indexErrorTotal > indexErrors.length">
+			{{ t('context_chat', 'Showing the {count} most recent errors out of {total}.', { count: indexErrors.length, total: indexErrorTotal }) }}
+			<NcButton :disabled="indexErrorsLoading" @click="loadIndexErrors(indexErrors.length)">
+				{{ t('context_chat', 'Show older errors') }}
+			</NcButton>
+		</p>
+		<p>&nbsp;</p>
 		<h3>{{ t('context_chat', 'Download Logs') }}</h3>
 		<div class="horizontal-flex">
 			<NcButton :href="downloadURLNextcloudLogs">
@@ -86,7 +125,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 <script>
 import { loadState } from '@nextcloud/initial-state'
-import { generateUrl } from '@nextcloud/router'
+import { generateOcsUrl, generateUrl } from '@nextcloud/router'
+import axios from '@nextcloud/axios'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
 import NcSettingsSection from '@nextcloud/vue/components/NcSettingsSection'
@@ -101,6 +141,9 @@ export default {
 	data() {
 		return {
 			stats: {},
+			indexErrors: null,
+			indexErrorTotal: 0,
+			indexErrorsLoading: false,
 			downloadURLNextcloudLogs: generateUrl('/apps/context_chat/download-logs-nextcloud'),
 			downloadURLDockerLogs: generateUrl('/apps/app_api/proxy/context_chat_backend/downloadLogs'),
 		}
@@ -114,9 +157,57 @@ export default {
 	},
 	async created() {
 		this.stats = loadState('context_chat', 'stats')
+		await this.loadIndexErrors()
 	},
 
 	methods: {
+		async loadIndexErrors(offset = 0) {
+			this.indexErrorsLoading = true
+			try {
+				const response = await axios.get(generateOcsUrl('apps/context_chat/index-errors', { limit: 50, offset }))
+				const errors = response.data.ocs.data.errors
+				this.indexErrors = offset === 0 || this.indexErrors === null ? errors : this.indexErrors.concat(errors)
+				this.indexErrorTotal = response.data.ocs.data.total
+			} catch (e) {
+				if (this.indexErrors === null) {
+					this.indexErrors = []
+				}
+				OC.Notification.showTemporary(t('context_chat', 'Could not load indexing errors'))
+			} finally {
+				this.indexErrorsLoading = false
+			}
+		},
+		async refreshIndexErrors() {
+			try {
+				const response = await axios.get(generateOcsUrl('apps/context_chat/index-errors', { limit: Math.max(this.indexErrors.length, 1), offset: 0 }))
+				this.indexErrors = response.data.ocs.data.errors
+				this.indexErrorTotal = response.data.ocs.data.total
+			} catch (e) {
+				OC.Notification.showTemporary(t('context_chat', 'Could not load indexing errors'))
+			}
+		},
+		async retryIndexError(indexError) {
+			indexError.busy = true
+			try {
+				await axios.post(generateOcsUrl(`apps/context_chat/index-errors/${indexError.id}/retry`))
+				await this.refreshIndexErrors()
+			} catch (e) {
+				OC.Notification.showTemporary(t('context_chat', 'Could not retry indexing for this file'))
+			} finally {
+				indexError.busy = false
+			}
+		},
+		async dismissIndexError(indexError) {
+			indexError.busy = true
+			try {
+				await axios.delete(generateOcsUrl(`apps/context_chat/index-errors/${indexError.id}`))
+				await this.refreshIndexErrors()
+			} catch (e) {
+				OC.Notification.showTemporary(t('context_chat', 'Could not dismiss this indexing error'))
+			} finally {
+				indexError.busy = false
+			}
+		},
 		showDate(timestamp) {
 			if (!timestamp) {
 				return this.t('context_chat', 'never')
