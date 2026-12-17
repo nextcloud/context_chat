@@ -10,6 +10,7 @@
     "The initial indexing run finished {date}." : "Hasierako indexatzea {date}(e)an amaitu zen.",
     "The initial indexing is still running." : "Hasierako indexatzea abian dago oraindik.",
     "The Context Chat Backend app is installed and responsive." : "Context Chat Backend aplikazioa instalatuta dago eta erantzuten du.",
+    "The Context Chat Backend app is not installed or not responding." : "Context Chat Backend aplikaizoa ez dago instalatuta edo ez du erantzuten.",
     "Less files were indexed than expected. Only {percent}% files out of {eligibleCount} are in the VectorDB." : "Espero baino fitxategi gutxiago indexatu dira. {eligibleCount} fitxategietatik % {percent} soilik daude VectorDB-n.",
     "Content provider" : "Eduki-hornitzailea",
     "Queued documents including updates" : "Ilaran dauden dokumentuak, eguneratzeak barne",

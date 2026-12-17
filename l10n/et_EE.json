@@ -10,6 +10,7 @@
     "The initial indexing run finished {date}." : "Esmane indekseerimine lõppes {date}.",
     "The initial indexing is still running." : "Esmane indekseerimine on veel töös.",
     "The Context Chat Backend app is installed and responsive." : "Kontekstuaalse vestluse taustarakendus on paigaldatud ja vastab päringutele.",
+    "The Context Chat Backend app is not installed or not responding." : "Kontekstuaalse vestluse taustarakendus pole paigaldatud või ei vasta päringutele.",
     "Less files were indexed than expected. Only {percent}% files out of {eligibleCount} are in the VectorDB." : "Indekseeritud sai eeldatust vähem faile. Vaid {percent}% failidest {eligibleCount}-st võimalikust on VectorDB-s.",
     "Content provider" : "Sisupakkuja",
     "Queued documents including updates" : "Järjekorras dokumendid, sealhulgas uuendused",

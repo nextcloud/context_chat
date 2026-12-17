@@ -10,6 +10,7 @@
     "The initial indexing run finished {date}." : "De eerste indexering is voltooid op {date}.",
     "The initial indexing is still running." : "De eerste indexering loopt nog.",
     "The Context Chat Backend app is installed and responsive." : "De app Context Chat Backend is geïnstalleerd en reageert.",
+    "The Context Chat Backend app is not installed or not responding." : "De app Context Chat Backend is niet geïnstalleerd of reageert niet.",
     "Less files were indexed than expected. Only {percent}% files out of {eligibleCount} are in the VectorDB." : "Er zijn minder bestanden geïndexeerd dan verwacht. Slechts {percent}% van {eligibleCount} bestanden staat in de vectordatabase.",
     "Content provider" : "Inhoudsprovider",
     "Queued documents including updates" : "Documenten in de wachtrij, inclusief updates",
