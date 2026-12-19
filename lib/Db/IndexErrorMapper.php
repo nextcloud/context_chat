@@ -1,0 +1,85 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * SPDX-FileCopyrightText: 2026 Nextcloud GmbH and Nextcloud contributors
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+namespace OCA\ContextChat\Db;
+
+use OCP\AppFramework\Db\DoesNotExistException;
+use OCP\AppFramework\Db\MultipleObjectsReturnedException;
+use OCP\AppFramework\Db\QBMapper;
+use OCP\DB\QueryBuilder\IQueryBuilder;
+use OCP\IDBConnection;
+
+/**
+ * @template-extends QBMapper<IndexError>
+ */
+class IndexErrorMapper extends QBMapper {
+	protected $db;
+
+	public function __construct(IDBConnection $db) {
+		parent::__construct($db, 'context_chat_index_errors', IndexError::class);
+	}
+
+	/**
+	 * @param int $limit
+	 * @param int $offset
+	 * @return list<IndexError>
+	 * @throws \OCP\DB\Exception
+	 */
+	public function getErrors(int $limit, int $offset): array {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select(IndexError::$columns)
+			->from($this->getTableName())
+			->setMaxResults($limit)
+			->setFirstResult($offset)
+			->addOrderBy('created_at', 'DESC')
+			->addOrderBy('id', 'DESC');
+		return $this->findEntities($qb);
+	}
+
+	/**
+	 * @return int
+	 * @throws \OCP\DB\Exception
+	 */
+	public function count(): int {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select($qb->func()->count('id'))
+			->from($this->getTableName());
+		return (int)$qb->executeQuery()->fetchOne();
+	}
+
+	/**
+	 * @param int $id
+	 * @return IndexError|null
+	 */
+	public function findById(int $id): ?IndexError {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select(IndexError::$columns)
+			->from($this->getTableName())
+			->where($qb->expr()->eq('id', $qb->createPositionalParameter($id, IQueryBuilder::PARAM_INT)))
+			->setMaxResults(1);
+
+		try {
+			return $this->findEntity($qb);
+		} catch (DoesNotExistException|MultipleObjectsReturnedException|\OCP\DB\Exception) {
+			return null;
+		}
+	}
+
+	/**
+	 * @param int $id
+	 * @return void
+	 * @throws \OCP\DB\Exception
+	 */
+	public function deleteById(int $id): void {
+		$qb = $this->db->getQueryBuilder();
+		$qb->delete($this->getTableName())
+			->where($qb->expr()->eq('id', $qb->createPositionalParameter($id, IQueryBuilder::PARAM_INT)))
+			->executeStatement();
+	}
+}
