@@ -12,6 +12,7 @@ OC.L10N.register(
     "The initial indexing run finished {date}." : "Chríochnaigh an chéad rith innéacsaithe ar an {date}.",
     "The initial indexing is still running." : "Tá an t-innéacsú tosaigh fós ar siúl.",
     "The Context Chat Backend app is installed and responsive." : "Tá an aip Comhrá Comhthéacsúil suiteáilte agus freagrúil.",
+    "The Context Chat Backend app is not installed or not responding." : "Níl an aip Context Chat Backend suiteáilte, nó níl sí ag freagairt.",
     "Less files were indexed than expected. Only {percent}% files out of {eligibleCount} are in the VectorDB." : "Innéacsaíodh níos lú comhad ná mar a bhíothas ag súil leis. Níl ach {percent}% de chomhaid as {eligibleCount} sa VectorDB.",
     "Content provider" : "Soláthraí ábhair",
     "Queued documents including updates" : "Doiciméid scuaineáilte lena n-áirítear nuashonruithe",
