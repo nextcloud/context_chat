@@ -27,7 +27,7 @@ class QueueContentItemMapper extends QBMapper {
 	protected $db;
 
 	public function __construct(IDBConnection $db) {
-		parent::__construct($db, 'context_chat_content_queue', QueueContentItem::class);
+		parent::__construct($db, 'cc_content_queue', QueueContentItem::class);
 	}
 
 	/**
