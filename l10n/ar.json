@@ -2,10 +2,16 @@
     "Deleted file" : "ملف محذوف",
     "Nextcloud Assistant Context Chat" : "Nextcloud Assistant Context Chat",
     "Chat with your documents" : "الدردشة مع مستنداتك",
+    "Ask questions to Nextcloud Assistant about the content of your documents.\n\n\nSee [the Admin docs](https://docs.nextcloud.com/server/latest/admin_manual/ai/app_context_chat.html) for installation steps and requirements.\n\nSetup background job workers as described here: https://docs.nextcloud.com/server/latest/admin_manual/ai/overview.html#improve-ai-task-pickup-speed\n\nNote:\nRefer to the [Context Chat Backend's readme](https://github.com/nextcloud/context_chat_backend/?tab=readme-ov-file) and the [AppAPI's documentation](https://cloud-py-api.github.io/app_api/) for help with setup of AppAPI's deploy daemon." : "اطرح أسئلة على Nextcloud Assistant حول محتوى مستنداتك.\n\n\nراجع [توثيق المسؤول](https://docs.nextcloud.com/server/latest/admin_manual/ai/app_context_chat.html) للاطلاع على خطوات التثبيت والمتطلبات.\n\nقم بإعداد عمّال مهام الخلفية كما هو موضّح هنا: https://docs.nextcloud.com/server/latest/admin_manual/ai/overview.html#improve-ai-task-pickup-speed\n\nملاحظة:\nراجع [ملف readme الخاص بـ Context Chat Backend](https://github.com/nextcloud/context_chat_backend/?tab=readme-ov-file) و[توثيق AppAPI](https://cloud-py-api.github.io/app_api/) للمساعدة في إعداد برنامج النشر الخفي الخاص بـ AppAPI.",
     "never" : "أبداً",
     "{time} ago" : "{time} مضت",
     "Context Chat" : "دردشة سياقية",
     "Indexing Status" : "حالة الفهرسة",
+    "The initial indexing run finished {date}." : "انتهت عملية الفهرسة الأولية {date}.",
+    "The initial indexing is still running." : "لا تزال الفهرسة الأولية قيد التشغيل.",
+    "The Context Chat Backend app is installed and responsive." : "تطبيق Context Chat Backend مثبّت ويستجيب.",
+    "The Context Chat Backend app is not installed or not responding." : "تطبيق Context Chat Backend غير مثبّت أو لا يستجيب.",
+    "Less files were indexed than expected. Only {percent}% files out of {eligibleCount} are in the VectorDB." : "تمت فهرسة ملفات أقل من المتوقع. فقط {percent}% من الملفات من أصل {eligibleCount} موجودة في VectorDB.",
     "Content provider" : "مزوّد المحتوى",
     "Queued documents including updates" : "المستندات في قائمة الانتظار بما فيها التحديثات",
     "Locked documents in queue" : "المستندات المقفلة في قائمة الانتظار",
@@ -13,10 +19,12 @@
     "CC Backend unavailable" : "الواجهة الخلفية لـ CC غير متاحة",
     "Eligible files for indexing: {count}" : "الملفات المؤهلة للفهرسة: {count}",
     "Queued content update actions: {count}" : "إجراءات تحديث المحتوى في قائمة الانتظار: {count}",
+    "Locked queue content update actions: {count}" : "إجراءات تحديث محتوى قائمة الانتظار المقفلة: {count}",
     "Queued file system events: {count}" : "أحداث نظام الملفات في قائمة الانتظار: {count}",
     "Download Logs" : "تنزيل السجلات",
     "Download the PHP App logs" : "تنزيل سجلات تطبيق PHP",
     "Download the Ex-App Backend logs" : "تنزيل سجلات الواجهة الخلفية لـ Ex-App",
-    "Official documentation" : "التوثيق الرسمي"
+    "Official documentation" : "التوثيق الرسمي",
+    "_({count} new file)_::_({count} new files)_" : ["({count} ملف جديد)","({count} ملف جديد)","({count} ملفان جديدان)","({count} ملفات جديدة)","({count} ملفًا جديدًا)","({count} ملف جديد)"]
 },"pluralForm" :"nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;"
 }
