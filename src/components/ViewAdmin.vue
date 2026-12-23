@@ -66,44 +66,46 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 		<p>{{ t('context_chat', 'Queued content update actions: {count}', {count: stats.queued_actions_count}) }}</p>
 		<p>{{ t('context_chat', 'Locked queue content update actions: {count}', {count: stats.queued_actions_locked_count}) }}</p>
 		<p>{{ t('context_chat', 'Queued file system events: {count}', {count: stats.queued_fs_events_count}) }}</p>
-		<h3>{{ t('context_chat', 'Indexing errors') }}</h3>
-		<p v-if="indexErrors === null">
-			{{ t('context_chat', 'Loading indexing errors…') }}
-		</p>
-		<p v-else-if="indexErrors.length === 0">
-			{{ t('context_chat', 'No indexing errors recorded.') }}
-		</p>
-		<table v-else>
-			<thead>
-				<tr>
-					<th>{{ t('context_chat', 'File') }}</th>
-					<th>{{ t('context_chat', 'Error') }}</th>
-					<th>{{ t('context_chat', 'Date') }}</th>
-					<th>{{ t('context_chat', 'Actions') }}</th>
+		<template v-if="canManageIndexErrors">
+			<h3>{{ t('context_chat', 'Indexing errors') }}</h3>
+			<p v-if="indexErrors === null">
+				{{ t('context_chat', 'Loading indexing errors…') }}
+			</p>
+			<p v-else-if="indexErrors.length === 0">
+				{{ t('context_chat', 'No indexing errors recorded.') }}
+			</p>
+			<table v-else>
+				<thead>
+					<tr>
+						<th>{{ t('context_chat', 'File') }}</th>
+						<th>{{ t('context_chat', 'Error') }}</th>
+						<th>{{ t('context_chat', 'Date') }}</th>
+						<th>{{ t('context_chat', 'Actions') }}</th>
+					</tr>
+				</thead>
+				<tr v-for="indexError in indexErrors" :key="indexError.id">
+					<td>{{ indexError.title || t('context_chat', 'File {fileId}', { fileId: indexError.fileId }) }}</td>
+					<td>{{ indexError.error }}</td>
+					<td>{{ showDate(indexError.createdAt) }}</td>
+					<td>
+						<div class="horizontal-flex">
+							<NcButton :disabled="indexError.busy" @click="retryIndexError(indexError)">
+								{{ t('context_chat', 'Retry') }}
+							</NcButton>
+							<NcButton :disabled="indexError.busy" @click="dismissIndexError(indexError)">
+								{{ t('context_chat', 'Dismiss') }}
+							</NcButton>
+						</div>
+					</td>
 				</tr>
-			</thead>
-			<tr v-for="indexError in indexErrors" :key="indexError.id">
-				<td>{{ indexError.title || t('context_chat', 'File {fileId}', { fileId: indexError.fileId }) }}</td>
-				<td>{{ indexError.error }}</td>
-				<td>{{ showDate(indexError.createdAt) }}</td>
-				<td>
-					<div class="horizontal-flex">
-						<NcButton :disabled="indexError.busy" @click="retryIndexError(indexError)">
-							{{ t('context_chat', 'Retry') }}
-						</NcButton>
-						<NcButton :disabled="indexError.busy" @click="dismissIndexError(indexError)">
-							{{ t('context_chat', 'Dismiss') }}
-						</NcButton>
-					</div>
-				</td>
-			</tr>
-		</table>
-		<p v-if="indexErrors !== null && indexErrorTotal > indexErrors.length">
-			{{ t('context_chat', 'Showing the {count} most recent errors out of {total}.', { count: indexErrors.length, total: indexErrorTotal }) }}
-			<NcButton :disabled="indexErrorsLoading" @click="loadIndexErrors(indexErrors.length)">
-				{{ t('context_chat', 'Show older errors') }}
-			</NcButton>
-		</p>
+			</table>
+			<p v-if="indexErrors !== null && indexErrorTotal > indexErrors.length">
+				{{ t('context_chat', 'Showing the {count} most recent errors out of {total}.', { count: indexErrors.length, total: indexErrorTotal }) }}
+				<NcButton :disabled="indexErrorsLoading" @click="loadIndexErrors(indexErrors.length)">
+					{{ t('context_chat', 'Show older errors') }}
+				</NcButton>
+			</p>
+		</template>
 		<p>&nbsp;</p>
 		<h3>{{ t('context_chat', 'Download Logs') }}</h3>
 		<div class="horizontal-flex">
@@ -144,6 +146,7 @@ export default {
 			indexErrors: null,
 			indexErrorTotal: 0,
 			indexErrorsLoading: false,
+			canManageIndexErrors: false,
 			downloadURLNextcloudLogs: generateUrl('/apps/context_chat/download-logs-nextcloud'),
 			downloadURLDockerLogs: generateUrl('/apps/app_api/proxy/context_chat_backend/downloadLogs'),
 		}
@@ -157,7 +160,10 @@ export default {
 	},
 	async created() {
 		this.stats = loadState('context_chat', 'stats')
-		await this.loadIndexErrors()
+		this.canManageIndexErrors = loadState('context_chat', 'canManageIndexErrors')
+		if (this.canManageIndexErrors) {
+			await this.loadIndexErrors()
+		}
 	},
 
 	methods: {

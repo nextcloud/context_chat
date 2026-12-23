@@ -10,10 +10,8 @@ declare(strict_types=1);
 namespace OCA\ContextChat\Controller;
 
 use OCA\ContextChat\Service\IndexErrorService;
-use OCA\ContextChat\Settings\AdminSettings;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\ApiRoute;
-use OCP\AppFramework\Http\Attribute\AuthorizedAdminSetting;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\AppFramework\OCSController;
 use OCP\DB\Exception;
@@ -36,7 +34,6 @@ class IndexErrorController extends OCSController {
 	 * @param int $offset
 	 * @return DataResponse
 	 */
-	#[AuthorizedAdminSetting(settings: AdminSettings::class)]
 	#[ApiRoute(verb: 'GET', url: '/index-errors')]
 	public function getIndexErrors(int $limit = IndexErrorService::LIST_LIMIT, int $offset = 0): DataResponse {
 		if ($limit <= 0) {
@@ -59,7 +56,6 @@ class IndexErrorController extends OCSController {
 	 * @param int $id
 	 * @return DataResponse
 	 */
-	#[AuthorizedAdminSetting(settings: AdminSettings::class)]
 	#[ApiRoute(verb: 'POST', url: '/index-errors/{id}/retry')]
 	public function retryIndexError(int $id): DataResponse {
 		try {
@@ -78,7 +74,6 @@ class IndexErrorController extends OCSController {
 	 * @param int $id
 	 * @return DataResponse
 	 */
-	#[AuthorizedAdminSetting(settings: AdminSettings::class)]
 	#[ApiRoute(verb: 'DELETE', url: '/index-errors/{id}')]
 	public function dismissIndexError(int $id): DataResponse {
 		try {
