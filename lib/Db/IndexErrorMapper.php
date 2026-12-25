@@ -72,6 +72,24 @@ class IndexErrorMapper extends QBMapper {
 	}
 
 	/**
+	 * @param int $fileId
+	 * @return IndexError|null
+	 */
+	public function findByFileId(int $fileId): ?IndexError {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select(IndexError::$columns)
+			->from($this->getTableName())
+			->where($qb->expr()->eq('file_id', $qb->createPositionalParameter($fileId, IQueryBuilder::PARAM_INT)))
+			->setMaxResults(1);
+
+		try {
+			return $this->findEntity($qb);
+		} catch (DoesNotExistException|MultipleObjectsReturnedException|\OCP\DB\Exception) {
+			return null;
+		}
+	}
+
+	/**
 	 * @param int $id
 	 * @return void
 	 * @throws \OCP\DB\Exception
@@ -80,6 +98,18 @@ class IndexErrorMapper extends QBMapper {
 		$qb = $this->db->getQueryBuilder();
 		$qb->delete($this->getTableName())
 			->where($qb->expr()->eq('id', $qb->createPositionalParameter($id, IQueryBuilder::PARAM_INT)))
+			->executeStatement();
+	}
+
+	/**
+	 * @param int $fileId
+	 * @return void
+	 * @throws \OCP\DB\Exception
+	 */
+	public function deleteByFileId(int $fileId): void {
+		$qb = $this->db->getQueryBuilder();
+		$qb->delete($this->getTableName())
+			->where($qb->expr()->eq('file_id', $qb->createPositionalParameter($fileId, IQueryBuilder::PARAM_INT)))
 			->executeStatement();
 	}
 }

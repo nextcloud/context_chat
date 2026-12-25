@@ -13,9 +13,7 @@ use OCA\ContextChat\Db\IndexError;
 use OCA\ContextChat\Db\IndexErrorMapper;
 use OCA\ContextChat\Db\QueueFile;
 use OCA\ContextChat\Db\QueueMapper;
-use OCP\Files\Config\IUserMountCache;
-use OCP\Files\File;
-use OCP\Files\IRootFolder;
+use OCP\Files\Cache\IFileAccess;
 
 class IndexErrorService {
 	public const LIST_LIMIT = 50;
@@ -23,29 +21,40 @@ class IndexErrorService {
 	public function __construct(
 		private IndexErrorMapper $indexErrorMapper,
 		private QueueMapper $queueMapper,
-		private IRootFolder $rootFolder,
-		private IUserMountCache $userMountCache,
+		private IFileAccess $fileAccess,
 	) {
 	}
 
 	/**
 	 * Records an indexing failure for a queued file. The queue row is dropped by
 	 * the caller afterwards, so this keeps the reason around for the admin view.
+	 * Files gone from the file cache or sitting in the trash cannot be indexed
+	 * and get no row. Repeated failures of one file update the same row.
 	 *
 	 * @param QueueFile $queueFile
 	 * @param string $error
 	 * @return void
 	 */
 	public function recordFileError(QueueFile $queueFile, string $error): void {
-		$indexError = new IndexError();
-		$indexError->setFileId($queueFile->getFileId());
+		$fileId = $queueFile->getFileId();
+		$path = $this->fileAccess->getByFileId($fileId)?->getPath();
+		if ($path === null || str_starts_with($path, 'files_trashbin/')) {
+			return;
+		}
+
+		$indexError = $this->indexErrorMapper->findByFileId($fileId) ?? new IndexError();
+		$indexError->setFileId($fileId);
 		$indexError->setStorageId($queueFile->getStorageId());
 		$indexError->setRootId($queueFile->getRootId());
 		$indexError->setUpdate($queueFile->getUpdate());
-		$indexError->setTitle($this->resolveTitle($queueFile->getFileId()));
+		$indexError->setTitle(str_starts_with($path, 'files/') ? substr($path, 6) : $path);
 		$indexError->setError($error);
 		$indexError->setCreatedAt(new \DateTime());
-		$this->indexErrorMapper->insert($indexError);
+		if ($indexError->getId() === null) {
+			$this->indexErrorMapper->insert($indexError);
+		} else {
+			$this->indexErrorMapper->update($indexError);
+		}
 	}
 
 	/**
@@ -61,6 +70,18 @@ class IndexErrorService {
 	 */
 	public function count(): int {
 		return $this->indexErrorMapper->count();
+	}
+
+	/**
+	 * Drops the recorded error, e.g. once the file is handed to the indexing
+	 * backend again.
+	 *
+	 * @param int $fileId
+	 * @return void
+	 * @throws \OCP\DB\Exception
+	 */
+	public function clearFileError(int $fileId): void {
+		$this->indexErrorMapper->deleteByFileId($fileId);
 	}
 
 	/**
@@ -99,26 +120,5 @@ class IndexErrorService {
 		}
 		$this->indexErrorMapper->deleteById($id);
 		return true;
-	}
-
-	/**
-	 * Best-effort display name for the file. The lookup failure is what put the
-	 * file in this table, so null is expected in half of the cases.
-	 *
-	 * @param int $fileId
-	 * @return string|null
-	 */
-	private function resolveTitle(int $fileId): ?string {
-		foreach ($this->userMountCache->getMountsForFileId($fileId) as $mount) {
-			try {
-				$node = $this->rootFolder->getUserFolder($mount->getUser()->getUID())->getFirstNodeById($fileId);
-			} catch (\Throwable) {
-				continue;
-			}
-			if ($node instanceof File) {
-				return $node->getInternalPath() ?: $node->getName();
-			}
-		}
-		return null;
 	}
 }
