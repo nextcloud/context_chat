@@ -43,13 +43,13 @@ class IndexErrorServiceTest extends TestCase {
 			$this->queueMapper,
 			$this->fileAccess,
 		);
-		foreach (['context_chat_index_errors', 'context_chat_queue'] as $table) {
+		foreach (['cc_index_errors', 'context_chat_queue'] as $table) {
 			$this->db->getQueryBuilder()->delete($table)->executeStatement();
 		}
 	}
 
 	protected function tearDown(): void {
-		foreach (['context_chat_index_errors', 'context_chat_queue'] as $table) {
+		foreach (['cc_index_errors', 'context_chat_queue'] as $table) {
 			$this->db->getQueryBuilder()->delete($table)->executeStatement();
 		}
 		parent::tearDown();

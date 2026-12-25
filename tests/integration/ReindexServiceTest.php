@@ -280,7 +280,7 @@ class ReindexServiceTest extends TestCase {
 
 		$this->assertSame(0, $this->rowCount('context_chat_queue'));
 		$this->assertSame(0, $this->rowCount('context_chat_fs_events'));
-		$this->assertSame(0, $this->rowCount('context_chat_index_errors'), 'recorded file errors must be cleared');
+		$this->assertSame(0, $this->rowCount('cc_index_errors'), 'recorded file errors must be cleared');
 		$this->assertSame(2, $this->rowCount('context_chat_content_queue'), 'content providers must be kept');
 		$this->assertSame(1, $this->rowCount('context_chat_action_queue'), 'actions of other providers and users must be kept');
 		$this->assertFalse($this->jobList->has(StorageCrawlJob::class, ['storage_id' => 1, 'root_id' => 1, 'overridden_root' => 1, 'last_file_id' => 0]));
@@ -299,7 +299,7 @@ class ReindexServiceTest extends TestCase {
 		$this->assertSame(['otherapp'], $this->contentQueueAppIds());
 		$this->assertSame(1, $this->rowCount('context_chat_queue'), 'files must be kept');
 		$this->assertSame(1, $this->rowCount('context_chat_fs_events'), 'files must be kept');
-		$this->assertSame(1, $this->rowCount('context_chat_index_errors'), 'file errors must be kept');
+		$this->assertSame(1, $this->rowCount('cc_index_errors'), 'file errors must be kept');
 		$this->assertSame(1, $this->rowCount('context_chat_action_queue'));
 		$this->assertFalse($this->jobList->has(InitialContentImportJob::class, self::PROVIDER_CLASS));
 		$this->assertTrue($this->jobList->has(InitialContentImportJob::class, self::OTHER_PROVIDER_CLASS));

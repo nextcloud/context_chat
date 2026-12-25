@@ -26,11 +26,11 @@ class Version005006000Date20261216141851 extends SimpleMigrationStep {
 		/** @var ISchemaWrapper $schema */
 		$schema = $schemaClosure();
 
-		if ($schema->hasTable('context_chat_index_errors')) {
+		if ($schema->hasTable('cc_index_errors')) {
 			return null;
 		}
 
-		$table = $schema->createTable('context_chat_index_errors');
+		$table = $schema->createTable('cc_index_errors');
 		$table->addColumn('id', Types::BIGINT, [
 			'autoincrement' => true,
 			'notnull' => true,

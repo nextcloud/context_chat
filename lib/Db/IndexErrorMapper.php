@@ -22,7 +22,7 @@ class IndexErrorMapper extends QBMapper {
 	protected $db;
 
 	public function __construct(IDBConnection $db) {
-		parent::__construct($db, 'context_chat_index_errors', IndexError::class);
+		parent::__construct($db, 'cc_index_errors', IndexError::class);
 	}
 
 	/**
