@@ -106,7 +106,9 @@ class IndexErrorService {
 			$queueFile->setUpdate($indexError->getUpdate());
 			$this->queueMapper->insertIntoQueue($queueFile);
 		}
-		$this->indexErrorMapper->deleteById($id);
+		// A worker that re-fails the file while it is being re-queued updates the
+		// same row in place; deleting by id alone would drop that fresh failure.
+		$this->indexErrorMapper->deleteByIdIfUnchanged($id, $indexError->getCreatedAt());
 		return true;
 	}
 
@@ -115,10 +117,11 @@ class IndexErrorService {
 	 * @return bool
 	 */
 	public function dismiss(int $id): bool {
-		if ($this->indexErrorMapper->findById($id) === null) {
+		$indexError = $this->indexErrorMapper->findById($id);
+		if ($indexError === null) {
 			return false;
 		}
-		$this->indexErrorMapper->deleteById($id);
+		$this->indexErrorMapper->deleteByIdIfUnchanged($id, $indexError->getCreatedAt());
 		return true;
 	}
 }

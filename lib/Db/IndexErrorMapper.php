@@ -102,6 +102,23 @@ class IndexErrorMapper extends QBMapper {
 	}
 
 	/**
+	 * Drops the row only if it still carries the given creation timestamp, i.e.
+	 * no fresher failure has overwritten it since the caller read it.
+	 *
+	 * @param int $id
+	 * @param \DateTime $createdAt
+	 * @return void
+	 * @throws \OCP\DB\Exception
+	 */
+	public function deleteByIdIfUnchanged(int $id, \DateTime $createdAt): void {
+		$qb = $this->db->getQueryBuilder();
+		$qb->delete($this->getTableName())
+			->where($qb->expr()->eq('id', $qb->createPositionalParameter($id, IQueryBuilder::PARAM_INT)))
+			->andWhere($qb->expr()->eq('created_at', $qb->createPositionalParameter($createdAt, IQueryBuilder::PARAM_DATETIME_MUTABLE)))
+			->executeStatement();
+	}
+
+	/**
 	 * @param int $fileId
 	 * @return void
 	 * @throws \OCP\DB\Exception
