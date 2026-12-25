@@ -133,6 +133,11 @@ class QueueController extends OCSController {
 					if ($queueMapper->lock($document->getId())) {
 						try {
 							$files[$document->getId()] = $this->getFileSource($document, $rootFolder, $userMountCache);
+							try {
+								$this->indexErrorService->clearFileError($document->getFileId());
+							} catch (\Throwable $clearError) {
+								$this->logger->warning('Could not clear index error for file ' . $document->getFileId(), ['exception' => $clearError]);
+							}
 						} catch (\Exception $e) {
 							$this->logger->warning($e->getMessage(), ['exception' => $e]);
 							try {

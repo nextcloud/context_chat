@@ -10,16 +10,12 @@ namespace OCA\ContextChat\Settings;
 use OCA\ContextChat\Service\StatisticsService;
 use OCP\AppFramework\Http\TemplateResponse;
 use OCP\AppFramework\Services\IInitialState;
-use OCP\IGroupManager;
-use OCP\IUserSession;
-use OCP\Settings\IDelegatedSettings;
+use OCP\Settings\ISettings;
 
-class AdminSettings implements IDelegatedSettings {
+class AdminSettings implements ISettings {
 	public function __construct(
 		private IInitialState $initialState,
 		private StatisticsService $statisticsService,
-		private IGroupManager $groupManager,
-		private IUserSession $userSession,
 	) {
 	}
 
@@ -29,8 +25,6 @@ class AdminSettings implements IDelegatedSettings {
 	public function getForm(): TemplateResponse {
 		$stats = $this->statisticsService->getStatistics();
 		$this->initialState->provideInitialState('stats', $stats);
-		$user = $this->userSession->getUser();
-		$this->initialState->provideInitialState('canManageIndexErrors', $user !== null && $this->groupManager->isAdmin($user->getUID()));
 		return new TemplateResponse('context_chat', 'admin');
 	}
 
@@ -46,13 +40,5 @@ class AdminSettings implements IDelegatedSettings {
 	 */
 	public function getPriority(): int {
 		return 50;
-	}
-
-	public function getName(): ?string {
-		return null;
-	}
-
-	public function getAuthorizedAppConfig(): array {
-		return [];
 	}
 }

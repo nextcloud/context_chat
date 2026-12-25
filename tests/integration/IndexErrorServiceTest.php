@@ -13,9 +13,12 @@ use OCA\ContextChat\Db\IndexErrorMapper;
 use OCA\ContextChat\Db\QueueFile;
 use OCA\ContextChat\Db\QueueMapper;
 use OCA\ContextChat\Service\IndexErrorService;
+use OCP\Files\Cache\ICacheEntry;
+use OCP\Files\Cache\IFileAccess;
 use OCP\IDBConnection;
 use OCP\Server;
 use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -27,13 +30,19 @@ class IndexErrorServiceTest extends TestCase {
 	private IndexErrorService $service;
 	private IndexErrorMapper $indexErrorMapper;
 	private QueueMapper $queueMapper;
+	private IFileAccess&MockObject $fileAccess;
 
 	protected function setUp(): void {
 		parent::setUp();
 		$this->db = Server::get(IDBConnection::class);
-		$this->service = Server::get(IndexErrorService::class);
 		$this->indexErrorMapper = Server::get(IndexErrorMapper::class);
 		$this->queueMapper = Server::get(QueueMapper::class);
+		$this->fileAccess = $this->createMock(IFileAccess::class);
+		$this->service = new IndexErrorService(
+			$this->indexErrorMapper,
+			$this->queueMapper,
+			$this->fileAccess,
+		);
 		foreach (['context_chat_index_errors', 'context_chat_queue'] as $table) {
 			$this->db->getQueryBuilder()->delete($table)->executeStatement();
 		}
@@ -55,20 +64,69 @@ class IndexErrorServiceTest extends TestCase {
 		return $queueFile;
 	}
 
+	private function cacheEntry(?string $path): ?ICacheEntry {
+		if ($path === null) {
+			return null;
+		}
+		$entry = $this->createMock(ICacheEntry::class);
+		$entry->method('getPath')->willReturn($path);
+		return $entry;
+	}
+
+	private function fileAt(string $path): void {
+		$this->fileAccess->method('getByFileId')
+			->willReturnCallback(fn (int $fileId) => $this->cacheEntry($path));
+	}
+
 	public function testRecordAndListIndexError(): void {
-		$this->service->recordFileError($this->makeQueueFile(123456), 'File 123456 not found');
+		$this->fileAt('files/report.odt');
+		$this->service->recordFileError($this->makeQueueFile(123456), 'File 123456 not readable');
 
 		$errors = $this->service->getErrors(10, 0);
 		$this->assertCount(1, $errors);
 		$this->assertSame(123456, $errors[0]->getFileId());
-		$this->assertSame('File 123456 not found', $errors[0]->getError());
+		$this->assertSame('File 123456 not readable', $errors[0]->getError());
+		$this->assertSame('report.odt', $errors[0]->getTitle());
 		$this->assertTrue($errors[0]->getUpdate());
 		$this->assertSame(1, $this->service->count());
 	}
 
+	public function testSkipsFileGoneFromFileCache(): void {
+		$this->fileAccess->method('getByFileId')->willReturn(null);
+		$this->service->recordFileError($this->makeQueueFile(123456), 'Couldn\'t find any mounts');
+		$this->assertSame(0, $this->service->count());
+	}
+
+	public function testSkipsTrashedFile(): void {
+		$this->fileAt('files_trashbin/files/report.odt.d1234567890');
+		$this->service->recordFileError($this->makeQueueFile(123456), 'error');
+		$this->assertSame(0, $this->service->count());
+	}
+
+	public function testRepeatedErrorUpdatesSameRow(): void {
+		$this->fileAt('files/report.odt');
+		$this->service->recordFileError($this->makeQueueFile(123456), 'first failure');
+		$this->service->recordFileError($this->makeQueueFile(123456), 'second failure');
+
+		$errors = $this->service->getErrors(10, 0);
+		$this->assertCount(1, $errors);
+		$this->assertSame('second failure', $errors[0]->getError());
+		$this->assertSame(1, $this->service->count());
+	}
+
+	public function testClearFileErrorRemovesRow(): void {
+		$this->fileAt('files/report.odt');
+		$this->service->recordFileError($this->makeQueueFile(123456), 'error');
+		$this->assertSame(1, $this->service->count());
+
+		$this->service->clearFileError(123456);
+		$this->assertSame(0, $this->service->count());
+	}
+
 	public function testRetryRequeuesAndDropsError(): void {
+		$this->fileAt('files/report.odt');
 		$queueFile = $this->makeQueueFile(555);
-		$this->service->recordFileError($queueFile, 'Couldn\'t find any mounts');
+		$this->service->recordFileError($queueFile, 'error');
 		$error = $this->service->getErrors(10, 0)[0];
 
 		$this->assertTrue($this->service->retry($error->getId()));
@@ -82,6 +140,7 @@ class IndexErrorServiceTest extends TestCase {
 	}
 
 	public function testRetryOnAlreadyQueuedFileOnlyDropsError(): void {
+		$this->fileAt('files/report.odt');
 		$this->service->recordFileError($this->makeQueueFile(777), 'error');
 		$this->queueMapper->insertIntoQueue($this->makeQueueFile(777));
 		$queuedCount = $this->queueMapper->count();
@@ -98,6 +157,7 @@ class IndexErrorServiceTest extends TestCase {
 	}
 
 	public function testDismiss(): void {
+		$this->fileAt('files/report.odt');
 		$this->service->recordFileError($this->makeQueueFile(88), 'gone');
 		$error = $this->service->getErrors(10, 0)[0];
 
