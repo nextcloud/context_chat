@@ -156,6 +156,25 @@ class IndexErrorServiceTest extends TestCase {
 		$this->assertFalse($this->service->retry(424242));
 	}
 
+	public function testConditionalDeleteRemovesUnchangedRow(): void {
+		$this->fileAt('files/report.odt');
+		$this->service->recordFileError($this->makeQueueFile(90), 'error');
+		$error = $this->service->getErrors(10, 0)[0];
+
+		$this->indexErrorMapper->deleteByIdIfUnchanged($error->getId(), $error->getCreatedAt());
+		$this->assertSame(0, $this->service->count());
+	}
+
+	public function testConditionalDeleteKeepsTouchedRow(): void {
+		$this->fileAt('files/report.odt');
+		$this->service->recordFileError($this->makeQueueFile(91), 'error');
+		$error = $this->service->getErrors(10, 0)[0];
+
+		$oneHourLater = (clone $error->getCreatedAt())->modify('+1 hour');
+		$this->indexErrorMapper->deleteByIdIfUnchanged($error->getId(), $oneHourLater);
+		$this->assertSame(1, $this->service->count());
+	}
+
 	public function testDismiss(): void {
 		$this->fileAt('files/report.odt');
 		$this->service->recordFileError($this->makeQueueFile(88), 'gone');
