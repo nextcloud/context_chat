@@ -1,0 +1,5 @@
+{ "translations": {
+    "never" : "nooit",
+    "{time} ago" : "{time} gelede"
+},"pluralForm" :"nplurals=2; plural=(n != 1);"
+}
