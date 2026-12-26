@@ -24,6 +24,7 @@ class ReindexService {
 	private const FILES_QUEUE_TABLES = [
 		'context_chat_queue',
 		'context_chat_fs_events',
+		'cc_index_errors',
 	];
 
 	public const QUEUE_TABLES = [
