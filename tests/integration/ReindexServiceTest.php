@@ -170,7 +170,7 @@ class ReindexServiceTest extends TestCase {
 	/** @return list<string> appId/itemId of the content items in the queue */
 	private function contentQueueItems(): array {
 		$qb = $this->db->getQueryBuilder();
-		$result = $qb->select('app_id', 'item_id')->from('context_chat_content_queue')->executeQuery();
+		$result = $qb->select('app_id', 'item_id')->from('cc_content_queue')->executeQuery();
 		$items = [];
 		while (($row = $result->fetch()) !== false) {
 			$items[] = $row['app_id'] . '/' . $row['item_id'];
@@ -183,7 +183,7 @@ class ReindexServiceTest extends TestCase {
 	/** @return list<string> */
 	private function contentQueueAppIds(): array {
 		$qb = $this->db->getQueryBuilder();
-		$result = $qb->selectDistinct('app_id')->from('context_chat_content_queue')->executeQuery();
+		$result = $qb->selectDistinct('app_id')->from('cc_content_queue')->executeQuery();
 		$appIds = [];
 		while (($appId = $result->fetchOne()) !== false) {
 			$appIds[] = $appId;
@@ -268,8 +268,8 @@ class ReindexServiceTest extends TestCase {
 
 		$this->assertSame(0, $this->rowCount('context_chat_queue'));
 		$this->assertSame(0, $this->rowCount('context_chat_fs_events'));
-		$this->assertSame(2, $this->rowCount('context_chat_content_queue'), 'content providers must be kept');
-		$this->assertSame(1, $this->rowCount('context_chat_action_queue'), 'actions of other providers and users must be kept');
+		$this->assertSame(2, $this->rowCount('cc_content_queue'), 'content providers must be kept');
+		$this->assertSame(1, $this->rowCount('cc_action_queue'), 'actions of other providers and users must be kept');
 		$this->assertFalse($this->jobList->has(StorageCrawlJob::class, ['storage_id' => 1, 'root_id' => 1, 'overridden_root' => 1, 'last_file_id' => 0]));
 		$this->assertTrue($this->jobList->has(InitialContentImportJob::class, self::PROVIDER_CLASS));
 		$this->assertSame(-1, $this->appConfig->getAppValueInt('last_indexed_time', 0, lazy: true));
@@ -286,7 +286,7 @@ class ReindexServiceTest extends TestCase {
 		$this->assertSame(['otherapp'], $this->contentQueueAppIds());
 		$this->assertSame(1, $this->rowCount('context_chat_queue'), 'files must be kept');
 		$this->assertSame(1, $this->rowCount('context_chat_fs_events'), 'files must be kept');
-		$this->assertSame(1, $this->rowCount('context_chat_action_queue'));
+		$this->assertSame(1, $this->rowCount('cc_action_queue'));
 		$this->assertFalse($this->jobList->has(InitialContentImportJob::class, self::PROVIDER_CLASS));
 		$this->assertTrue($this->jobList->has(InitialContentImportJob::class, self::OTHER_PROVIDER_CLASS));
 		$this->assertSame(123, $this->appConfig->getAppValueInt('last_indexed_time', 0, lazy: true), 'file stats must be kept');
@@ -302,7 +302,7 @@ class ReindexServiceTest extends TestCase {
 
 		$this->service->wipe(['removedapp__prov']);
 
-		$this->assertSame(2, $this->rowCount('context_chat_content_queue'));
+		$this->assertSame(2, $this->rowCount('cc_content_queue'));
 		$this->assertArrayNotHasKey('removedapp__prov', $this->providerConfig->getProviders());
 	}
 

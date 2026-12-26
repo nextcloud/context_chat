@@ -76,7 +76,7 @@ class QueueControllerPauseTest extends TestCase {
 	}
 
 	private function clearQueues(): void {
-		foreach (['context_chat_queue', 'context_chat_content_queue', 'context_chat_action_queue'] as $table) {
+		foreach (['context_chat_queue', 'cc_content_queue', 'cc_action_queue'] as $table) {
 			$this->db->getQueryBuilder()->delete($table)->executeStatement();
 		}
 	}

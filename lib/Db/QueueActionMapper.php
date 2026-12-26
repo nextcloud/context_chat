@@ -25,7 +25,7 @@ class QueueActionMapper extends QBMapper {
 	protected $db;
 
 	public function __construct(IDBConnection $db) {
-		parent::__construct($db, 'context_chat_action_queue', QueueAction::class);
+		parent::__construct($db, 'cc_action_queue', QueueAction::class);
 	}
 
 	/**
