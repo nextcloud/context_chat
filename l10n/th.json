@@ -1,5 +1,6 @@
 { "translations": {
     "never" : "ไม่เคย",
-    "{time} ago" : "{time} ที่ผ่านมา"
+    "{time} ago" : "{time} ที่ผ่านมา",
+    "Context Chat" : "แชทบริบท"
 },"pluralForm" :"nplurals=1; plural=0;"
 }
