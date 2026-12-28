@@ -67,11 +67,10 @@ class Version005005001Date20261220130000 extends SimpleMigrationStep {
 		if (!$schema->getDatabasePlatform() instanceof OraclePlatform) {
 			return;
 		}
-		$prefix = $this->db->getPrefix();
 		foreach (self::RENAMED_QUEUES as $old => $new) {
 			// the dropped table's trigger dies with it, its sequence does not
 			try {
-				$this->db->executeStatement("DROP SEQUENCE \"{$prefix}{$old}_SEQ\"");
+				$this->db->executeStatement('DROP SEQUENCE "*PREFIX*' . $old . '_SEQ"');
 			} catch (Exception) {
 				// sequences longer than 30 chars could never exist on Oracle
 			}

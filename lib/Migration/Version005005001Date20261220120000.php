@@ -140,26 +140,26 @@ class Version005005001Date20261220120000 extends SimpleMigrationStep {
 	public function postSchemaChange(IOutput $output, Closure $schemaClosure, array $options) {
 		/** @var ISchemaWrapper $schema */
 		$schema = $schemaClosure();
-		$prefix = $this->db->getPrefix();
 		$platform = $schema->getDatabasePlatform();
 
 		foreach (self::RENAMED_QUEUES as $old => $new) {
 			if (!$schema->hasTable($old) || !$schema->hasTable($new)) {
 				continue;
 			}
-			$columns = implode(', ', self::QUEUE_COLUMNS[$old]);
-			// identifiers stay quoted so Oracle sees the lowercase names
-			$insert = $platform->quoteIdentifier($prefix . $new);
-			$select = $platform->quoteIdentifier($prefix . $old);
+			// the server converts *PREFIX* and backticks for each database;
+			// quoting keeps the lowercase identifiers on Oracle
+			$columns = '`' . implode('`, `', self::QUEUE_COLUMNS[$old]) . '`';
+			$insert = '`*PREFIX*' . $new . '`';
+			$select = '`*PREFIX*' . $old . '`';
 			// NOT EXISTS keeps the copy resumable: a retry after an
 			// interrupted upgrade only inserts the rows still missing
-			$this->db->executeStatement("INSERT INTO {$insert} ({$columns}) SELECT {$columns} FROM {$select} src WHERE NOT EXISTS (SELECT 1 FROM {$insert} dst WHERE dst.id = src.id)");
+			$this->db->executeStatement("INSERT INTO {$insert} ({$columns}) SELECT {$columns} FROM {$select} src WHERE NOT EXISTS (SELECT 1 FROM {$insert} dst WHERE dst.`id` = src.`id`)");
 
 			if ($platform instanceof PostgreSQLPlatform) {
 				// reseed the serial sequence past the ids copied verbatim
-				$sequence = $this->db->executeQuery("SELECT pg_get_serial_sequence('{$prefix}{$new}', 'id')")->fetchOne();
+				$sequence = $this->db->executeQuery("SELECT pg_get_serial_sequence('*PREFIX*{$new}', 'id')")->fetchOne();
 				if (is_string($sequence) && $sequence !== '') {
-					$this->db->executeStatement("SELECT setval('{$sequence}', (SELECT COALESCE(MAX(id), 1) FROM {$prefix}{$new}))");
+					$this->db->executeStatement("SELECT setval('{$sequence}', (SELECT COALESCE(MAX(`id`), 1) FROM {$insert}))");
 				}
 			}
 		}
