@@ -16,7 +16,7 @@ use OCP\IDBConnection;
 use OCP\Migration\IOutput;
 use OCP\Migration\SimpleMigrationStep;
 
-class Version005005001Date20261220120000 extends SimpleMigrationStep {
+class Version005006001Date20261220120000 extends SimpleMigrationStep {
 	/**
 	 * The queue tables are recreated under shorter names: on Oracle the
 	 * auto-increment sequence derived from the table name ("<table>_SEQ")

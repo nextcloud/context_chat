@@ -16,10 +16,10 @@ use OCP\IDBConnection;
 use OCP\Migration\IOutput;
 use OCP\Migration\SimpleMigrationStep;
 
-class Version005005001Date20261220130000 extends SimpleMigrationStep {
+class Version005006001Date20261220130000 extends SimpleMigrationStep {
 	/**
 	 * Drops the long-named queue tables after
-	 * Version005005001Date20261220120000 recreated them under shorter names.
+	 * Version005006001Date20261220120000 recreated them under shorter names.
 	 * Kept separate from the data copy so fresh installs, which never run
 	 * postSchemaChange(), do not end up with the retired tables either.
 	 */
