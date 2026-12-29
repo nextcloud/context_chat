@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace OCA\ContextChat\Migration;
 
 use Closure;
-use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
 use OCP\DB\ISchemaWrapper;
 use OCP\DB\Types;
 use OCP\IDBConnection;
@@ -140,8 +139,6 @@ class Version005005001Date20261220120000 extends SimpleMigrationStep {
 	public function postSchemaChange(IOutput $output, Closure $schemaClosure, array $options) {
 		/** @var ISchemaWrapper $schema */
 		$schema = $schemaClosure();
-		$platform = $schema->getDatabasePlatform();
-
 		foreach (self::RENAMED_QUEUES as $old => $new) {
 			if (!$schema->hasTable($old) || !$schema->hasTable($new)) {
 				continue;
@@ -155,7 +152,7 @@ class Version005005001Date20261220120000 extends SimpleMigrationStep {
 			// interrupted upgrade only inserts the rows still missing
 			$this->db->executeStatement("INSERT INTO {$insert} ({$columns}) SELECT {$columns} FROM {$select} src WHERE NOT EXISTS (SELECT 1 FROM {$insert} dst WHERE dst.`id` = src.`id`)");
 
-			if ($platform instanceof PostgreSQLPlatform) {
+			if ($this->db->getDatabaseProvider() === IDBConnection::PLATFORM_POSTGRES) {
 				// reseed the serial sequence past the ids copied verbatim
 				$sequence = $this->db->executeQuery("SELECT pg_get_serial_sequence('*PREFIX*{$new}', 'id')")->fetchOne();
 				if (is_string($sequence) && $sequence !== '') {

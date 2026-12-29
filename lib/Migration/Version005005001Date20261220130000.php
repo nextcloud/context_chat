@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace OCA\ContextChat\Migration;
 
 use Closure;
-use Doctrine\DBAL\Platforms\OraclePlatform;
 use OCP\DB\Exception;
 use OCP\DB\ISchemaWrapper;
 use OCP\IDBConnection;
@@ -62,9 +61,7 @@ class Version005005001Date20261220130000 extends SimpleMigrationStep {
 	 * @return void
 	 */
 	public function postSchemaChange(IOutput $output, Closure $schemaClosure, array $options) {
-		/** @var ISchemaWrapper $schema */
-		$schema = $schemaClosure();
-		if (!$schema->getDatabasePlatform() instanceof OraclePlatform) {
+		if ($this->db->getDatabaseProvider() !== IDBConnection::PLATFORM_ORACLE) {
 			return;
 		}
 		foreach (self::RENAMED_QUEUES as $old => $new) {
