@@ -234,6 +234,7 @@ jobs:
         with:
           repository: nextcloud/documentation
           path: data/admin/files/documentation
+          ref: bfc16329d34684a991edfeb0ebac1c41671448ef # pinned, the prompts below expect text from this version
           persist-credentials: false
 
       - name: Checkout pdfs
@@ -469,6 +470,26 @@ jobs:
             ./occ context_chat:stats
             echo '--------------------------------------'
           done
+
+      - name: Wait for the actions queue to drain to zero
+        run: |
+          echo "::group::Waiting up to 15 minutes for the actions queue to reach zero"
+          for i in {1..90}; do
+            stats=$(./occ context_chat:stats --json)
+            # the queued count leaves out locked items, which are still being processed
+            actions=$(echo "$stats" | jq '.queued_actions_count + .queued_actions_locked_count')
+            echo "Attempt $i: actions=$actions"
+            if [ "$actions" = "0" ]; then
+              echo "Queue is empty"
+              break
+            fi
+            if [ "$i" = "90" ]; then
+              echo "Timeout: queue did not drain to zero (actions=$actions)"
+              exit 1
+            fi
+            sleep 10
+          done
+          echo "::endgroup::"
 
       - name: Run the prompts again
         run: |

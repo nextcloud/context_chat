@@ -126,11 +126,12 @@ jobs:
           persist-credentials: false
 
       - name: Checkout viewer
+        if: ${{ github.base_ref != 'main' }} # part of the server repository on master
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: nextcloud/viewer
           path: apps/viewer
-          ref: ${{ github.base_ref == 'main' && 'master' || github.base_ref }}
+          ref: ${{ github.base_ref }}
           persist-credentials: false
 
       - name: Set up php 8.3

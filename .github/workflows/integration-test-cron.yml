@@ -242,6 +242,7 @@ jobs:
         with:
           repository: nextcloud/documentation
           path: data/admin/files/documentation
+          ref: bfc16329d34684a991edfeb0ebac1c41671448ef # pinned, the prompts below expect text from this version
           persist-credentials: false
 
       - name: Checkout pdfs
