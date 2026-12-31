@@ -28,8 +28,8 @@ class ReindexService {
 
 	public const QUEUE_TABLES = [
 		...self::FILES_QUEUE_TABLES,
-		'context_chat_content_queue',
-		'context_chat_action_queue',
+		'cc_content_queue',
+		'cc_action_queue',
 	];
 
 	private const STATS_CONFIG_KEYS = [
