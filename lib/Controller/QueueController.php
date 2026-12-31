@@ -17,6 +17,7 @@ use OCA\ContextChat\Db\QueueContentItemMapper;
 use OCA\ContextChat\Db\QueueFile;
 use OCA\ContextChat\Db\QueueMapper;
 use OCA\ContextChat\Service\FetchGuard;
+use OCA\ContextChat\Service\IndexErrorService;
 use OCA\ContextChat\Service\ProviderConfigService;
 use OCA\ContextChat\Type\Source;
 use OCP\AppFramework\Http;
@@ -48,6 +49,7 @@ class QueueController extends OCSController {
 		private ITimeFactory $timeFactory,
 		private QueueMapper $queueMapper,
 		private FetchGuard $fetchGuard,
+		private IndexErrorService $indexErrorService,
 		string $corsMethods = 'PUT, POST, GET, DELETE, PATCH',
 		string $corsAllowedHeaders = 'Authorization, Content-Type, Accept, OCS-APIRequest',
 		int $corsMaxAge = 1728000,
@@ -131,8 +133,18 @@ class QueueController extends OCSController {
 					if ($queueMapper->lock($document->getId())) {
 						try {
 							$files[$document->getId()] = $this->getFileSource($document, $rootFolder, $userMountCache);
+							try {
+								$this->indexErrorService->clearFileError($document->getFileId());
+							} catch (\Throwable $clearError) {
+								$this->logger->warning('Could not clear index error for file ' . $document->getFileId(), ['exception' => $clearError]);
+							}
 						} catch (\Exception $e) {
 							$this->logger->warning($e->getMessage(), ['exception' => $e]);
+							try {
+								$this->indexErrorService->recordFileError($document, $e->getMessage());
+							} catch (\Throwable $recordError) {
+								$this->logger->warning('Could not record index error for file ' . $document->getFileId(), ['exception' => $recordError]);
+							}
 							$queueMapper->delete($document);
 						}
 					}
