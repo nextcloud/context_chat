@@ -12,6 +12,7 @@ use OCA\ContextChat\Listener\AppDisableListener;
 use OCA\ContextChat\Listener\FileListener;
 use OCA\ContextChat\Listener\ShareListener;
 use OCA\ContextChat\Listener\UserDeletedListener;
+use OCA\ContextChat\SetupChecks\TextToTextProviderCheck;
 use OCP\App\Events\AppDisableEvent;
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
@@ -72,6 +73,7 @@ class Application extends App implements IBootstrap {
 		$context->registerEventListener(NodeWrittenEvent::class, FileListener::class);
 		$context->registerEventListener(AppDisableEvent::class, AppDisableListener::class);
 		$context->registerEventListener(UserDeletedEvent::class, UserDeletedListener::class);
+		$context->registerSetupCheck(TextToTextProviderCheck::class);
 		// These events were added mid-way through NC 30, 31
 		if (class_exists('OCP\Files\Config\Event\UserMountAddedEvent')) {
 			$context->registerEventListener('OCP\Files\Config\Event\UserMountAddedEvent', FileListener::class);
